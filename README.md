@@ -29,3 +29,12 @@ mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 `out/POSTS.json` is then byte for byte this directory's `POSTS.json`.
+
+## Revision
+
+Finisher revision (28 Nov 2026, before submission): `main.ts` now also
+refuses a mixed list — every URL in `POSTS.json` must come from a single
+X account, as the bounty requires. The one post so far is from
+@PrettyBoy_Bar, so the check passes and the output is unchanged:
+`main.ts` run twice after the edit still copies `POSTS.json` byte for
+byte (both runs validated 1 post).

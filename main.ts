@@ -42,6 +42,12 @@ if (new Set(posts).size !== posts.length) {
   console.error('POSTS.json names a post more than once');
   process.exit(1);
 }
+// The bounty reads every post from one X account, so refuse a mixed list.
+const handles = new Set(posts.map((post) => String(post).split('/')[3]));
+if (handles.size !== 1) {
+  console.error('POSTS.json must name posts from a single X account');
+  process.exit(1);
+}
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
 try {
